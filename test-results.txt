@@ -1,0 +1,18 @@
+Local verification: Python unittest suite, OpenSSL 3.5.5.
+test_conflicting_vote ... ok
+test_cross_genesis_replay ... ok
+test_forged_sender ... ok
+test_insufficient_funds ... ok
+test_invalid_vote ... ok
+test_negative_zero_boolean_amount ... ok
+test_nonce_gap ... ok
+test_quorum_failure ... ok
+test_replayed_block ... ok
+test_replayed_transaction ... ok
+test_replica_agreement_and_supply ... ok
+test_tampered_amount ... ok
+test_untrusted_validator ... ok
+Ran 13 tests in 1.405s
+OK
+Source files matched published Git blob SHA-256 identifiers.
+This is a local test result, not an independent audit or CI result.

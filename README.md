@@ -32,6 +32,6 @@ This is a static membership, single-process quorum-certificate demonstration, no
 2. Specify and implement a reviewed consensus protocol with view changes and authenticated peer transport; run on four separate local processes.
 3. Add strict bounded network parsing, fuzzing, key rotation and external security review.
 4. Add a read-only explorer and wallet interface for test units only.
-5. Obtain appropriate licenses and legal review before any monetary deployment. Decide open-source license with project owner before granting reuse rights.
+5. Obtain appropriate licenses and legal review before any monetary deployment. The existing repository license is the Unlicense.
 
-References: NIST FIPS 204 (ML-DSA), FIPS 202 (SHA-3), OpenSSL ML-DSA documentation. Public experimental prototype. No reuse license has been selected.
+References: NIST FIPS 204 (ML-DSA), FIPS 202 (SHA-3), OpenSSL ML-DSA documentation. Public experimental prototype. See LICENSE (The Unlicense).
