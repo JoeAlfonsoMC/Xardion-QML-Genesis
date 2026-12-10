@@ -35,3 +35,23 @@ This is a static membership, single-process quorum-certificate demonstration, no
 5. Obtain appropriate licenses and legal review before any monetary deployment. The existing repository license is the Unlicense.
 
 References: NIST FIPS 204 (ML-DSA), FIPS 202 (SHA-3), OpenSSL ML-DSA documentation. Public experimental prototype. See LICENSE (The Unlicense).
+
+## Run in your browser (GitHub Codespaces)
+[Open XARDION in Codespaces](https://codespaces.new/JoeAlfonsoMC/Xardion-QML-Genesis?quickstart=1). Sign in to GitHub and create a codespace on main. The development container installs OpenSSL and runs the tests. In its terminal, start the browser demo:
+
+```sh
+streamlit run app.py --server.address=0.0.0.0 --server.port=7860
+```
+
+Open forwarded port 7860 in the Ports tab. Codespaces is subject to your account's free usage allowance. Stop the codespace when finished.
+
+[Automated verification results](https://github.com/JoeAlfonsoMC/Xardion-QML-Genesis/actions/workflows/xardion-ci.yml) — the workflow generates and replays a sample, checks rejection of a mismatched genesis ID, and publishes a public JSON export artifact on successful runs. The generated anchor is a local reproducibility check, not independently authenticated provenance.
+
+## Container deployment
+
+```sh
+docker build -t xardion-demo .
+docker run --rm -p 7860:7860 xardion-demo
+```
+
+Open http://localhost:7860. The Dockerfile also supports deployment on a compatible Docker hosting service (for example, a Docker Space); hosting account creation and deployment are separate. No real money or secrets are accepted by the demo.
