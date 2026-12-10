@@ -55,3 +55,15 @@ docker run --rm -p 7860:7860 xardion-demo
 ```
 
 Open http://localhost:7860. The Dockerfile also supports deployment on a compatible Docker hosting service (for example, a Docker Space); hosting account creation and deployment are separate. No real money or secrets are accepted by the demo.
+
+## Experimental founder wallet (local only)
+On a trusted local Linux/macOS/WSL computer with OpenSSL 3.5+ and Python 3.10+, run:
+
+```sh
+python3 wallet.py
+python3 founder_allocation.py --wallet "$HOME/.xardion/founder/public.json" --export founder-demo.json
+```
+
+OpenSSL prompts for a passphrase. Keep the encrypted private key in your local home directory and back it up securely; never upload it or the passphrase to GitHub, Codespaces, a public host or a chat. The public descriptor may be shared. The generator refuses to overwrite an existing wallet.
+
+The allocation script creates a new, one-shot experimental genesis and a signed certificate transferring 50 million of the 100 million test units to the founder address. Save the public snapshot and independently pin its genesis hash. It is not a transfer on an existing public network. Treasury and validator keys are ephemeral and discarded, so this snapshot cannot support later transfers. No monetary value, redemption, sale or investment offer. The founder allocation is explicitly disclosed as 50% of that snapshot's supply. This is not production wallet software and has not been independently audited.
