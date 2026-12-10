@@ -1,0 +1,35 @@
+name: XARDION reproducibility
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: python:3.13-slim-trixie
+    steps:
+      - name: Install prerequisites
+        run: apt-get update && apt-get install -y --no-install-recommends openssl git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Show crypto environment
+        run: openssl version && openssl list -signature-algorithms | grep -i ML-DSA
+      - name: Unit tests
+        run: python -m unittest -v
+      - name: Generate and replay sample
+        run: |
+          python qml.py --export my-demo.json
+          GENESIS=$(python -c "import json; from qml import Ledger; print(Ledger(json.load(open('my-demo.json'))['genesis']).genesis_id)")
+          echo "Generated local test anchor: $GENESIS"
+          python verify_export.py my-demo.json --genesis-id "$GENESIS"
+          if python verify_export.py my-demo.json --genesis-id invalid; then
+            echo "ERROR: untrusted genesis accepted"
+            exit 1
+          fi
+      - name: Publish public demo export
+        uses: actions/upload-artifact@v4
+        with:
+          name: xardion-demo
+          path: my-demo.json
