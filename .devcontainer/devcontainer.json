@@ -1,0 +1,17 @@
+{
+  "name": "XARDION research environment",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "xardion",
+  "forwardPorts": [
+    7860
+  ],
+  "portsAttributes": {
+    "7860": {
+      "label": "XARDION demo"
+    }
+  },
+  "postCreateCommand": "openssl version && python -m unittest -v"
+}
